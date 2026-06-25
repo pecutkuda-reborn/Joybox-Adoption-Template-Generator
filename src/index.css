@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 330 100% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 195 100% 83%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 54 100% 90%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 330 100% 64%;
+    --input: 330 100% 64%;
+    --ring: 330 100% 64%;
+    --radius: 0.625rem;
+    --joybox-pink: #FF4DA6;
+    --joybox-light-pink: #FFC1CC;
+    --joybox-yellow: #FFFEE0;
+    --joybox-blue: #A6E7FF;
+    --joybox-green: #C1E1C1;
+    --joybox-mauve: #6B5B95;
+    --joybox-gold: #FFD700;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+  }
+}
+
+/* Rainbow striped background */
+.rainbow-bg {
+  background: repeating-linear-gradient(
+    45deg,
+    #FFC1CC 0px,
+    #FFC1CC 30px,
+    #FFFEE0 30px,
+    #FFFEE0 60px,
+    #A6E7FF 60px,
+    #A6E7FF 90px,
+    #C1E1C1 90px,
+    #C1E1C1 120px
+  );
+  background-size: 169.7px 169.7px;
+}
+
+/* Font classes */
+.font-display {
+  font-family: 'Chewy', cursive;
+}
+
+.font-data {
+  font-family: 'Varela Round', sans-serif;
+}
+
+.font-ui {
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Certificate card styles */
+.certificate-card {
+  background: white;
+  border: 8px solid #FF4DA6;
+  border-radius: 40px;
+  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.15);
+}
+
+/* Dashed border for photo frame */
+.photo-frame {
+  border: 4px dashed #FF4DA6;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Form input underline style */
+.form-input-underline {
+  background: transparent;
+  border: none;
+  border-bottom: 3px dashed #FF4DA6;
+  border-radius: 0;
+  padding: 8px 4px;
+  font-family: 'Varela Round', sans-serif;
+  font-size: 1.1rem;
+  color: #6B5B95;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-input-underline:focus {
+  border-bottom-color: #FF4DA6;
+  border-bottom-style: solid;
+}
+
+.form-input-underline::placeholder {
+  color: #C8B8D8;
+}
+
+/* Heart rating styles */
+.heart-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  transition: transform 0.15s ease;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.heart-btn:hover {
+  transform: scale(1.2);
+}
+
+.heart-btn:active {
+  transform: scale(0.95);
+}
+
+.heart-filled {
+  color: #FF4DA6;
+}
+
+.heart-empty {
+  color: #E8D5F0;
+}
+
+/* Button styles */
+.btn-primary {
+  background: #FF4DA6;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 36px;
+  font-family: 'Chewy', cursive;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: #A6E7FF;
+  color: #6B5B95;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 36px;
+  font-family: 'Chewy', cursive;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Screen transition animations */
+.screen-enter {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Confetti canvas */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    height: 148mm;
+  }
+}
+
+/* Countdown overlay */
+.countdown-number {
+  font-family: 'Chewy', cursive;
+  font-size: 6rem;
+  color: white;
+  text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+  animation: countPulse 0.8s ease-out;
+}
+
+@keyframes countPulse {
+  0% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Floating animation for decorations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.float-animation-delayed {
+  animation: float 3s ease-in-out 1s infinite;
+}
+
+/* Kiosk step indicator */
+.step-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #E8D5F0;
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background: #FF4DA6;
+  transform: scale(1.3);
+}
+
+.step-dot.completed {
+  background: #C1E1C1;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFC1CC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4DA6;
+}
